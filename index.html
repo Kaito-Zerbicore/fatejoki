@@ -207,11 +207,22 @@
   .hero .kurs-info { margin: 0 0 20px; font-size: 12.5px; color: #dcdce6; }
   .hero-wilayah { display: inline-block; margin: 0; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: 0.03em; color: #fff; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.5); }
   .bayar { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--garis); text-align: center; }
-  .bayar-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd98a; }
+  .bayar-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #9a5b00; }
   .qris { display: inline-block; line-height: 0; }
   .qris img { height: 34px; width: auto; }
   .qris.kecil { vertical-align: middle; }
   .qris.kecil img { height: 20px; }
+  /* Logo QRIS asli berwarna putih: tema terang -> jadi hitam, tema gelap -> tetap putih */
+  .qris img { filter: brightness(0); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .qris img { filter: none; }
+  }
+  :root[data-theme="dark"] .qris img { filter: none; }
+  /* Label "Pembayaran via": emas tua di tema terang, emas muda di tema gelap */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .bayar-label { color: #ffd98a; }
+  }
+  :root[data-theme="dark"] .bayar-label { color: #ffd98a; }
   .bayar-kaki { margin: 10px 0; }
   .bayar-kaki .bayar-label { display: inline; margin: 0 8px 0 0; vertical-align: middle; }
   .kaki { border-top: 1px solid var(--garis); padding-top: 20px; }
